@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid al-Adha Mubarak — Yaseen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#D4AF37;
+  --gold2:rgba(212,175,55,.55);
+  --ivory:#F5F1E8;
+  --sand:#E6D3A3;
+  --navy:#0D1326;
+  --bg:#060816;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px;
+}
+
+#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+section{position:relative;z-index:1}
+
+/* ==================== HERO ==================== */
+#hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem 1.5rem 5rem;overflow:hidden;
+}
+
+.scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+/* Moon — canvas-based realistic moon */
+.moon-wrap{
+  position:absolute;top:7%;left:50%;transform:translateX(-50%);
+  transition:transform .9s cubic-bezier(.23,1,.32,1);will-change:transform;
+}
+
+#moonCanvas{
+  width:clamp(140px,21vw,230px);
+  height:clamp(140px,21vw,230px);
+  border-radius:50%;
+  display:block;
+  animation:moonPulse 7s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 30px rgba(212,175,55,.55))
+    drop-shadow(0 0 80px rgba(212,175,55,.25))
+    drop-shadow(0 0 140px rgba(212,175,55,.12));
+}
+@keyframes moonPulse{
+  0%,100%{filter:drop-shadow(0 0 30px rgba(212,175,55,.55)) drop-shadow(0 0 80px rgba(212,175,55,.25)) drop-shadow(0 0 140px rgba(212,175,55,.12))}
+  50%{filter:drop-shadow(0 0 45px rgba(212,175,55,.75)) drop-shadow(0 0 110px rgba(212,175,55,.38)) drop-shadow(0 0 200px rgba(212,175,55,.18))}
+}
+
+/* Lanterns */
+.lantern{
+  position:absolute;display:flex;flex-direction:column;align-items:center;
+  animation:lanternFloat var(--dur,9s) ease-in-out infinite var(--delay,0s);
+  opacity:.75;will-change:transform;
+}
+.lantern-top{height:4px;background:rgba(212,175,55,.5);border-radius:2px}
+.lantern-body{
+  width:var(--w,20px);height:var(--h,30px);
+  background:radial-gradient(ellipse at 48% 28%,#ffe680 0%,#d47a0a 55%,#6b2c08 100%);
+  border-radius:25% 25% 45% 45%;
+  box-shadow:0 0 16px 6px rgba(210,120,10,.6),0 0 30px 12px rgba(210,120,10,.25);
+  animation:lanternFlicker var(--lf,3.2s) ease-in-out infinite var(--lfd,0s);
+}
+.lantern-tail{width:1.5px;height:14px;background:rgba(212,175,55,.25)}
+@keyframes lanternFloat{
+  0%{transform:translateY(0) rotate(-2.5deg)}
+  30%{transform:translateY(-18px) rotate(2.2deg)}
+  65%{transform:translateY(-8px) rotate(-1.5deg)}
+  100%{transform:translateY(0) rotate(-2.5deg)}
+}
+@keyframes lanternFlicker{
+  0%,100%{box-shadow:0 0 16px 6px rgba(210,120,10,.6),0 0 30px 12px rgba(210,120,10,.25)}
+  25%{box-shadow:0 0 24px 10px rgba(210,120,10,.8),0 0 44px 18px rgba(210,120,10,.38)}
+  50%{box-shadow:0 0 11px 4px rgba(210,120,10,.42),0 0 20px 7px rgba(210,120,10,.16)}
+  75%{box-shadow:0 0 20px 8px rgba(210,120,10,.65),0 0 36px 14px rgba(210,120,10,.28)}
+}
+
+/* Mosque */
+.mosque-wrap{
+  position:absolute;bottom:0;left:50%;
+  transform:translateX(-50%) translateY(25px);
+  width:min(780px,130vw);opacity:0;filter:blur(.6px);
+  animation:mosqueRise 2.8s cubic-bezier(.23,1,.32,1) forwards 1.4s;
+}
+@keyframes mosqueRise{
+  to{transform:translateX(-50%) translateY(0);opacity:.16}
+}
+
+/* Fog */
+.fog-base{
+  position:absolute;bottom:0;left:-15%;width:130%;height:280px;
+  background:linear-gradient(to top,rgba(13,19,38,.7) 0%,rgba(13,19,38,.2) 55%,transparent 100%);
+  pointer-events:none;
+}
+.fog-glow{
+  position:absolute;bottom:50px;left:-8%;width:116%;height:190px;
+  background:radial-gradient(ellipse 55% 100% at 50% 100%,rgba(212,175,55,.055) 0%,transparent 72%);
+  animation:fogDrift 20s ease-in-out infinite;will-change:transform;
+}
+@keyframes fogDrift{0%,100%{transform:translateX(-4%)}50%{transform:translateX(4%)}}
+
+/* Hero text */
+.hero-text{
+  position:relative;z-index:2;
+  margin-top:clamp(270px,42vw,355px);
+  display:flex;flex-direction:column;align-items:center;
+}
+
+.hero-arabic{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(.88rem,2.5vw,1.3rem);
+  color:var(--gold);letter-spacing:0;
+  opacity:0;transform:translateY(18px);
+  animation:fadeUp 1.2s ease forwards .5s;
+  margin-bottom:1.4rem;line-height:1.7;
+  width:100%;overflow:hidden;
+}
+.hero-arabic-wrap{
+  display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:nowrap;
+  direction:ltr;width:100%;
+}
+.hero-arabic-wrap span[dir="rtl"],
+.hero-arabic-wrap span:not(.hero-arabic-star){
+  direction:rtl;
+  font-size:clamp(.85rem,2.5vw,1.3rem);
+  white-space:nowrap;
+}
+.hero-arabic-star{color:var(--gold);font-size:.7rem;opacity:.6;font-family:'Inter',sans-serif;flex-shrink:0}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,8.5vw,6.5rem);
+  font-weight:300;line-height:1.06;letter-spacing:.02em;color:var(--ivory);
+  opacity:0;transform:translateY(28px);
+  animation:fadeUp 1.4s ease forwards .8s;
+  text-shadow:0 0 100px rgba(212,175,55,.2),0 2px 40px rgba(0,0,0,.4);
+}
+.hero-title .gold{color:var(--gold)}
+
+.hero-signature{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(.85rem,2vw,1.1rem);
+  font-style:italic;
+  color:rgba(245,241,232,.38);
+  letter-spacing:.18em;
+  margin-top:.6rem;
+  opacity:0;
+  transform:translateY(12px);
+  animation:fadeUp 1s ease forwards 1.1s;
+}
+.hero-signature strong{
+  color:var(--gold);font-style:normal;font-weight:400;letter-spacing:.05em;
+}
+
+.hero-divider{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,transparent,rgba(212,175,55,.5),transparent);
+  margin:1.8rem 0;
+  opacity:0;animation:fadeUp .8s ease forwards 1.25s;
+}
+
+.hero-sub{
+  font-size:clamp(.75rem,1.7vw,.92rem);
+  color:rgba(245,241,232,.4);letter-spacing:.35em;text-transform:uppercase;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp 1.2s ease forwards 1.4s;
+}
+
+.btn-open{
+  margin-top:3rem;
+  display:inline-flex;align-items:center;gap:.7rem;
+  padding:.9rem 3rem;
+  border:1px solid rgba(212,175,55,.35);border-radius:50px;
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.22em;
+  color:var(--gold);text-decoration:none;cursor:pointer;
+  background:rgba(212,175,55,.05);
+  transition:all .45s ease;
+  opacity:0;animation:fadeUp 1.2s ease forwards 1.75s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.btn-open::after{content:'↓';font-style:normal;opacity:.5;font-size:.8em}
+.btn-open:hover{
+  background:rgba(212,175,55,.1);
+  box-shadow:0 0 30px rgba(212,175,55,.2),0 0 60px rgba(212,175,55,.08);
+  transform:translateY(-2px);border-color:rgba(212,175,55,.6);
+}
+
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:hintAppear 1s ease forwards 3.2s;pointer-events:none;
+}
+.scroll-hint span{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(230,211,163,.38)}
+.scroll-line{width:1px;height:34px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);animation:lineDrop 2.2s ease-in-out infinite}
+@keyframes hintAppear{to{opacity:1}}
+@keyframes lineDrop{0%,100%{opacity:.35;transform:scaleY(1)}50%{opacity:.8;transform:scaleY(.55)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ==================== MESSAGE ==================== */
+#message{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:8rem 2rem;position:relative;overflow:hidden;
+}
+#message::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 90% 60% at 50% 50%,rgba(13,19,38,.97) 0%,rgba(6,8,22,1) 68%);
+}
+#msgParticles{position:absolute;inset:0;pointer-events:none;opacity:.55}
+
+.msg-inner{position:relative;z-index:2;max-width:650px;text-align:center;padding:0 1rem}
+
+.ornament{display:flex;align-items:center;gap:1rem;margin-bottom:3.5rem;justify-content:center}
+.ornament-line{flex:1;max-width:70px;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.45))}
+.ornament-line.right{background:linear-gradient(to left,transparent,rgba(212,175,55,.45))}
+.ornament-diamond{font-size:.5rem;color:rgba(212,175,55,.65);letter-spacing:.35em}
+
+.msg-line{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.25rem,3vw,1.9rem);
+  font-weight:300;line-height:1.8;color:var(--ivory);
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1.1s ease,transform 1.1s ease;will-change:opacity,transform;
+}
+.msg-line.visible{opacity:1;transform:translateY(0)}
+.msg-line.accent{color:var(--gold);font-style:italic}
+.msg-line.muted{font-size:clamp(.95rem,2.3vw,1.28rem);color:rgba(245,241,232,.65)}
+.msg-line.large{font-size:clamp(1.7rem,4.2vw,2.5rem);color:var(--gold);font-style:italic}
+.msg-spacer{height:1.6rem}
+
+.msg-from{
+  margin-top:2.8rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(.85rem,1.8vw,1rem);
+  color:rgba(245,241,232,.3);
+  letter-spacing:.35em;text-transform:uppercase;
+  opacity:0;transform:translateY(10px);
+  transition:opacity 1s ease,transform 1s ease;will-change:opacity,transform;
+}
+.msg-from.visible{opacity:1;transform:translateY(0)}
+.msg-from em{color:rgba(212,175,55,.6);font-style:italic;letter-spacing:.08em;text-transform:none}
+
+/* ==================== EID CARDS ==================== */
+#memories{
+  padding:7rem 1.5rem;
+  position:relative;overflow:hidden;
+  background:linear-gradient(to bottom,var(--bg),#0b1122,var(--bg));
+}
+#memories::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(580px,90vw);height:min(580px,90vw);border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.038) 0%,transparent 68%);
+  pointer-events:none;
+}
+
+.section-header{text-align:center;margin-bottom:5rem}
+
+.section-eyebrow{
+  font-size:.68rem;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(212,175,55,.4);margin-bottom:1.1rem;
+  opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease;
+}
+.section-eyebrow.visible{opacity:1;transform:translateY(0)}
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5.5vw,3.4rem);font-weight:300;
+  color:var(--sand);letter-spacing:.04em;
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1s ease,transform 1s ease;transition-delay:.15s;
+}
+.section-title.visible{opacity:1;transform:translateY(0)}
+
+.eid-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.8rem;max-width:980px;margin:0 auto;position:relative;z-index:1;
+}
+
+.eid-card{
+  background:linear-gradient(145deg,rgba(15,22,45,.85),rgba(10,15,30,.9));
+  border:1px solid rgba(212,175,55,.1);
+  border-radius:16px;padding:2rem 1.8rem;
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .9s ease,transform .9s ease,border-color .4s ease,box-shadow .4s ease;
+  transition-delay:var(--cd,0s);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.eid-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,rgba(212,175,55,.35),transparent);
+}
+.eid-card::after{
+  content:'';position:absolute;bottom:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.eid-card.visible{opacity:1;transform:translateY(0)}
+.eid-card:hover{
+  border-color:rgba(212,175,55,.25);
+  box-shadow:0 20px 55px rgba(0,0,0,.45),0 0 35px rgba(212,175,55,.07);
+  transform:translateY(-4px) !important;
+}
+
+.eid-card-icon{
+  width:54px;height:54px;
+  background:rgba(212,175,55,.06);
+  border:1px solid rgba(212,175,55,.14);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.5rem;
+  transition:background .3s ease;
+}
+.eid-card:hover .eid-card-icon{background:rgba(212,175,55,.1)}
+
+.eid-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:400;
+  color:var(--gold);margin-bottom:.9rem;letter-spacing:.03em;
+}
+
+.eid-card-text{
+  font-size:.88rem;line-height:1.8;
+  color:rgba(245,241,232,.58);margin-bottom:1.4rem;
+}
+
+.eid-card-arabic{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:rgba(212,175,55,.72);
+  direction:rtl;text-align:right;
+  line-height:2;letter-spacing:0;
+  padding:.75rem 1rem;
+  background:rgba(212,175,55,.04);
+  border-right:2px solid rgba(212,175,55,.22);
+  border-radius:6px;margin-bottom:.45rem;
+}
+.eid-card-arabic-trans{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.8rem;font-style:italic;
+  color:rgba(245,241,232,.35);text-align:left;line-height:1.65;
+}
+
+/* ==================== DUA ==================== */
+#dua{
+  min-height:88vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:6rem 2rem;position:relative;overflow:hidden;
+}
+#dua::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(212,175,55,.042) 0%,transparent 65%);
+}
+#dua::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(500px,85vw);height:min(500px,85vw);border-radius:50%;
+  border:1px solid rgba(212,175,55,.055);pointer-events:none;
+}
+
+.dua-inner{position:relative;z-index:2;text-align:center;max-width:680px}
+
+.arabic-display{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,4.5vw,2.6rem);
+  color:var(--gold);opacity:.28;line-height:1.6;
+  margin-bottom:3rem;
+  text-shadow:0 0 40px rgba(212,175,55,.25);
+  direction:rtl;letter-spacing:0;
+}
+
+.dua-label{
+  font-size:.68rem;letter-spacing:.6em;text-transform:uppercase;
+  color:rgba(212,175,55,.35);margin-bottom:2.8rem;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.dua-label.visible{opacity:1;transform:translateY(0)}
+
+.dua-block{
+  margin-bottom:2.4rem;
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1.1s ease,transform 1.1s ease;will-change:opacity,transform;
+}
+.dua-block.visible{opacity:1;transform:translateY(0)}
+
+.dua-line{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.7vw,1.55rem);
+  font-weight:300;line-height:2;color:var(--ivory);
+}
+
+.dua-ayah-block{
+  margin:2.2rem 0;padding:1.3rem 1.8rem;
+  background:rgba(212,175,55,.04);
+  border:1px solid rgba(212,175,55,.1);border-radius:10px;
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1.1s ease,transform 1.1s ease;
+}
+.dua-ayah-block.visible{opacity:1;transform:translateY(0)}
+
+.dua-ayah-arabic{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,3vw,1.65rem);
+  color:rgba(212,175,55,.78);
+  direction:rtl;text-align:center;letter-spacing:0;line-height:2.1;
+  margin-bottom:.65rem;
+}
+.dua-ayah-ref{
+  font-size:.68rem;color:rgba(212,175,55,.32);
+  letter-spacing:.35em;text-transform:uppercase;margin-bottom:.5rem;
+}
+.dua-ayah-trans{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.9rem;font-style:italic;
+  color:rgba(245,241,232,.42);line-height:1.75;
+}
+
+.dua-divider{width:36px;height:1px;background:var(--gold);margin:2.8rem auto;opacity:.25}
+
+.ameen-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.4rem,4vw,2.2rem);
+  color:rgba(212,175,55,.52);
+  direction:rtl;letter-spacing:0;
+  opacity:0;transform:translateY(10px);
+  transition:opacity 1s ease,transform 1s ease;
+}
+.ameen-text.visible{opacity:1;transform:translateY(0)}
+
+/* ==================== ENDING ==================== */
+#ending{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:5rem 2rem;position:relative;overflow:hidden;
+}
+#ending::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,var(--bg) 0%,#090f1e 25%,#0f1428 50%,#161622 72%,#1e140e 88%,#35200c 100%);
+}
+
+.dawn-glow{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;height:45%;
+  background:radial-gradient(ellipse 85% 100% at 50% 100%,rgba(195,115,28,.15) 0%,rgba(170,75,8,.07) 40%,transparent 68%);
+  pointer-events:none;opacity:0;transition:opacity 2.8s ease,height 2.8s ease;
+}
+.dawn-glow.active{opacity:1;height:65%}
+
+.end-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+
+.end-from{
+  font-size:.68rem;letter-spacing:.6em;text-transform:uppercase;
+  color:rgba(212,175,55,.4);margin-bottom:2.6rem;
+  opacity:0;animation:fadeUp 1s ease forwards .3s;
+  display:flex;align-items:center;gap:.8rem;
+}
+.end-from::before,.end-from::after{content:'';flex:1;height:1px;width:30px;background:rgba(212,175,55,.2)}
+
+.end-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5.8vw,4.5rem);
+  font-weight:300;line-height:1.3;color:var(--ivory);
+  opacity:0;animation:fadeUp 1.3s ease forwards .6s;
+  text-shadow:0 0 70px rgba(212,175,55,.1);
+}
+.end-title em{display:block;color:var(--gold);font-size:1.1em;margin-top:.4rem;font-style:italic}
+
+.btn-love{
+  margin-top:3.8rem;
+  display:inline-flex;align-items:center;gap:.8rem;
+  padding:1rem 3rem;
+  background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.3);
+  border-radius:50px;
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.18em;color:var(--gold);
+  cursor:pointer;
+  transition:all .45s ease;
+  opacity:0;animation:fadeUp 1.2s ease forwards 1s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.btn-love:hover{
+  background:rgba(212,175,55,.13);
+  box-shadow:0 0 38px rgba(212,175,55,.22),0 0 75px rgba(212,175,55,.08);
+  transform:translateY(-3px);border-color:rgba(212,175,55,.5);
+}
+.btn-love svg{width:17px;height:17px;fill:var(--gold);transition:transform .3s ease}
+.btn-love:hover svg{transform:scale(1.2) rotate(-10deg)}
+
+/* burst */
+.burst-symbol{
+  position:fixed;pointer-events:none;z-index:9500;opacity:1;
+  animation:burstFly var(--bd,1.6s) ease forwards;
+}
+@keyframes burstFly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--bx,0px),var(--by,-100px)) scale(.3)}
+}
+
+/* floating particles */
+.particle{
+  position:fixed;border-radius:50%;pointer-events:none;background:var(--gold);opacity:0;
+  animation:particleDrift var(--pd,13s) ease-in-out infinite var(--pdel,0s);
+  will-change:transform,opacity;
+}
+@keyframes particleDrift{
+  0%{opacity:0;transform:translateY(0) translateX(0) scale(0)}
+  12%{opacity:var(--po,.22)}88%{opacity:var(--po,.22)}
+  100%{opacity:0;transform:translateY(-90px) translateX(var(--px,25px)) scale(.5)}
+}
+
+/* ==================== GOAT ==================== */
+.goat-wrap{
+  position:absolute;bottom:calc(2% + 68px);left:50%;transform:translateX(-50%);
+  z-index:3;animation:goatBob 3.5s ease-in-out infinite;
+  cursor:pointer;filter:drop-shadow(0 6px 20px rgba(0,0,0,.55));will-change:transform;
+}
+@keyframes goatBob{
+  0%,100%{transform:translateX(-50%) translateY(0) rotate(0deg)}
+  25%{transform:translateX(-50%) translateY(-7px) rotate(.7deg)}
+  75%{transform:translateX(-50%) translateY(-3px) rotate(-.4deg)}
+}
+.goat-wrap:hover{animation-play-state:paused;filter:drop-shadow(0 8px 30px rgba(212,175,55,.4))}
+.goat-bubble{
+  position:absolute;top:-42px;left:50%;transform:translateX(-50%);
+  background:rgba(245,241,232,.94);color:#3a2800;
+  font-family:'Cormorant Garamond',serif;font-size:.82rem;font-style:italic;
+  padding:.35rem .85rem;border-radius:20px;white-space:nowrap;
+  pointer-events:none;opacity:0;transition:opacity .3s ease;letter-spacing:.02em;
+}
+.goat-bubble::after{
+  content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:6px solid rgba(245,241,232,.94);
+}
+.goat-wrap:hover .goat-bubble{opacity:1}
+
+/* ==================== MUSIC BTN ==================== */
+.music-btn{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:8000;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(13,19,38,.85);border:1px solid rgba(212,175,55,.28);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:all .3s ease;box-shadow:0 4px 22px rgba(0,0,0,.45);
+}
+.music-btn:hover{border-color:rgba(212,175,55,.6);background:rgba(20,28,55,.92);transform:scale(1.08)}
+.music-btn svg{width:20px;height:20px;fill:var(--gold)}
+.music-btn.playing::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(212,175,55,.38);animation:musicRing 1.9s ease-out infinite;
+}
+@keyframes musicRing{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.6);opacity:0}}
+.music-note{
+  position:fixed;pointer-events:none;z-index:7999;color:var(--gold);opacity:0;
+  animation:noteFloat 3s ease forwards;
+}
+@keyframes noteFloat{
+  0%{opacity:0;transform:translateY(0) rotate(-10deg) scale(.5)}
+  20%{opacity:.75}80%{opacity:.45}
+  100%{opacity:0;transform:translateY(-85px) rotate(14deg) scale(1.1)}
+}
+
+/* ==================== NASHEED OVERLAY ==================== */
+.nasheed-overlay{
+  position:fixed;inset:0;z-index:9100;
+  background:rgba(6,8,22,.92);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease;
+}
+.nasheed-overlay.active{opacity:1;pointer-events:all}
+
+.nasheed-card{
+  position:relative;
+  width:min(520px,92vw);
+  background:linear-gradient(145deg,rgba(15,22,45,.98),rgba(10,15,30,.99));
+  border:1px solid rgba(212,175,55,.18);
+  border-radius:20px;
+  padding:2.5rem 2rem 2rem;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(212,175,55,.06);
+  transform:translateY(20px);
+  transition:transform .5s cubic-bezier(.23,1,.32,1);
+}
+.nasheed-overlay.active .nasheed-card{transform:translateY(0)}
+
+.nasheed-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;border-radius:20px 20px 0 0;
+  background:linear-gradient(to right,transparent,rgba(212,175,55,.4),transparent);
+}
+
+.nasheed-close{
+  position:absolute;top:1rem;right:1rem;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.15);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:rgba(212,175,55,.6);font-size:1rem;
+  transition:all .3s ease;
+}
+.nasheed-close:hover{background:rgba(212,175,55,.15);color:var(--gold)}
+
+.nasheed-label{
+  font-size:.65rem;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(212,175,55,.4);margin-bottom:.8rem;
+}
+.nasheed-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;color:var(--gold);
+  margin-bottom:.4rem;letter-spacing:.04em;
+}
+.nasheed-artist{
+  font-size:.82rem;color:rgba(245,241,232,.35);
+  font-style:italic;margin-bottom:1.8rem;letter-spacing:.08em;
+}
+
+.nasheed-frame-wrap{
+  position:relative;width:100%;
+  padding-bottom:56.25%;
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(212,175,55,.1);
+  background:#000;
+}
+.nasheed-frame-wrap iframe{
+  position:absolute;top:0;left:0;width:100%;height:100%;border:none;
+}
+
+.nasheed-note{
+  margin-top:1.2rem;
+  font-size:.72rem;color:rgba(245,241,232,.25);letter-spacing:.1em;
+  font-style:italic;
+}
+
+/* ==================== SHOOTING STAR ==================== */
+.shooting-star{
+  position:fixed;top:0;left:0;
+  width:2px;height:2px;border-radius:50%;
+  background:#fffde8;pointer-events:none;z-index:2;opacity:0;
+}
+.shooting-star::after{
+  content:'';position:absolute;top:50%;left:0;transform:translateY(-50%);
+  width:90px;height:1px;
+  background:linear-gradient(to left,rgba(255,253,232,.85),transparent);
+}
+
+/* ==================== CURSOR GLOW ==================== */
+.cursor-glow{
+  position:fixed;width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.32) 0%,transparent 70%);
+  pointer-events:none;z-index:8999;
+  transform:translate(-50%,-50%);
+  transition:opacity .4s ease;
+  mix-blend-mode:screen;
+  will-change:transform;
+}
+
+/* ==================== SCROLL PROGRESS ==================== */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2px;width:0%;
+  background:linear-gradient(to right,transparent,var(--gold),rgba(212,175,55,.3));
+  z-index:9500;pointer-events:none;
+  box-shadow:0 0 8px rgba(212,175,55,.4);
+}
+
+/* ==================== CARD SHIMMER ==================== */
+.card-shimmer{
+  position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(105deg,transparent 30%,rgba(212,175,55,.09) 50%,transparent 70%);
+  background-size:250% 100%;
+  background-position:250% 0;
+  opacity:0;transition:opacity .25s ease;
+  pointer-events:none;z-index:1;
+}
+.eid-card:hover .card-shimmer{
+  opacity:1;
+  background-position:-250% 0;
+  transition:opacity .25s ease,background-position 1.1s cubic-bezier(.4,0,.2,1);
+}
+
+/* ==================== RIPPLE ==================== */
+.ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(212,175,55,.22);
+  transform:scale(0);
+  animation:rippleOut .65s ease forwards;
+  pointer-events:none;z-index:0;
+}
+@keyframes rippleOut{to{transform:scale(4);opacity:0}}
+
+/* ==================== SECTION GLOW SWEEP ==================== */
+.sweep{
+  position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.sweep::after{
+  content:'';position:absolute;top:0;left:-120%;
+  width:60%;height:100%;
+  background:linear-gradient(to right,transparent,rgba(212,175,55,.04),transparent);
+  transform:skewX(-12deg);
+  animation:sweepOnce 1.6s cubic-bezier(.4,0,.2,1) forwards;
+  animation-play-state:paused;
+}
+.sweep.run::after{animation-play-state:running}
+@keyframes sweepOnce{
+  0%{left:-120%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:160%;opacity:0}
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:640px){
+  .eid-cards-grid{grid-template-columns:1fr;gap:1.4rem}
+  .hero-title{font-size:clamp(2.4rem,11vw,3.8rem);line-height:1.1}
+  .hero-text{margin-top:clamp(200px,52vw,280px)}
+  #moonCanvas{width:clamp(110px,36vw,160px);height:clamp(110px,36vw,160px)}
+  #message{padding:5rem 1.2rem}
+  #dua{padding:4.5rem 1.2rem}
+  .btn-open,.btn-love{font-size:1rem;padding:.85rem 2rem}
+  .hero-divider{height:30px}
+  .hero-signature{font-size:.85rem}
+  .goat-wrap{bottom:calc(1% + 50px)}
+  .goat-wrap svg{width:75px;height:68px}
+  .cursor-glow{display:none}
+}
+@media(max-width:380px){
+  .hero-arabic-wrap{gap:.35rem}
+  .hero-title{font-size:clamp(2.1rem,12vw,3rem)}
+  .hero-text{margin-top:clamp(170px,55vw,240px)}
+}
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<button class="music-btn" id="musicBtn" title="Play Eid Nasheed" aria-label="Toggle nasheed">
+  <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm12-2c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div class="particle" style="width:3px;height:3px;left:12%;top:58%;--pd:15s;--pdel:0s;--po:.26;--px:28px"></div>
+<div class="particle" style="width:2px;height:2px;left:28%;top:72%;--pd:11s;--pdel:2.2s;--po:.16;--px:-18px"></div>
+<div class="particle" style="width:3px;height:3px;left:62%;top:66%;--pd:17s;--pdel:4.5s;--po:.2;--px:16px"></div>
+<div class="particle" style="width:2px;height:2px;left:78%;top:52%;--pd:12s;--pdel:1.1s;--po:.16;--px:-22px"></div>
+<div class="particle" style="width:4px;height:4px;left:50%;top:78%;--pd:19s;--pdel:6s;--po:.12;--px:38px"></div>
+<div class="particle" style="width:2px;height:2px;left:22%;top:42%;--pd:14s;--pdel:3.4s;--po:.16;--px:-14px"></div>
+<div class="particle" style="width:2px;height:2px;left:88%;top:35%;--pd:13s;--pdel:5s;--po:.13;--px:-20px"></div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div class="scene">
+    <div class="moon-wrap" id="moonWrap">
+      <canvas id="moonCanvas" width="460" height="460"></canvas>
+    </div>
+
+    <div class="lantern" style="left:7%;top:24%;--w:18px;--h:27px;--dur:9.5s;--delay:0s;--lf:3.2s;--lfd:0s">
+      <div class="lantern-top" style="width:18px"></div><div class="lantern-body"></div><div class="lantern-tail"></div>
+    </div>
+    <div class="lantern" style="left:14%;top:36%;--w:13px;--h:20px;--dur:12s;--delay:2.1s;--lf:3.8s;--lfd:.4s">
+      <div class="lantern-top" style="width:13px"></div><div class="lantern-body"></div><div class="lantern-tail"></div>
+    </div>
+    <div class="lantern" style="right:8%;top:21%;--w:21px;--h:32px;--dur:10.5s;--delay:1s;--lf:4.4s;--lfd:.8s">
+      <div class="lantern-top" style="width:21px"></div><div class="lantern-body"></div><div class="lantern-tail"></div>
+    </div>
+    <div class="lantern" style="right:17%;top:40%;--w:15px;--h:23px;--dur:13.5s;--delay:3.2s;--lf:2.9s;--lfd:1.2s">
+      <div class="lantern-top" style="width:15px"></div><div class="lantern-body"></div><div class="lantern-tail"></div>
+    </div>
+    <div class="lantern" style="left:27%;top:17%;--w:12px;--h:17px;--dur:8.5s;--delay:4.3s;--lf:3.5s;--lfd:.6s">
+      <div class="lantern-top" style="width:12px"></div><div class="lantern-body"></div><div class="lantern-tail"></div>
+    </div>
+    <div class="lantern" style="right:29%;top:14%;--w:17px;--h:26px;--dur:11s;--delay:.6s;--lf:4.1s;--lfd:1.8s">
+      <div class="lantern-top" style="width:17px"></div><div class="lantern-body"></div><div class="lantern-tail"></div>
+    </div>
+
+    <svg class="mosque-wrap" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="0" y="290" width="900" height="30" fill="#D4AF37" opacity=".9"/>
+      <path d="M390 290 L390 210 Q390 170 420 155 Q440 145 450 140 Q460 145 480 155 Q510 170 510 210 L510 290 Z" fill="#D4AF37"/>
+      <ellipse cx="450" cy="140" rx="68" ry="55" fill="#D4AF37"/>
+      <rect x="443" y="60" width="14" height="85" fill="#D4AF37"/>
+      <polygon points="450,42 443,62 457,62" fill="#D4AF37"/>
+      <ellipse cx="450" cy="43" rx="4" ry="6" fill="#D4AF37"/>
+      <path d="M160 290 L160 230 Q160 200 190 195 L370 195 L370 290 Z" fill="#D4AF37"/>
+      <ellipse cx="265" cy="193" rx="50" ry="38" fill="#D4AF37"/>
+      <rect x="168" y="150" width="10" height="82" fill="#D4AF37"/>
+      <polygon points="173,136 167,152 179,152" fill="#D4AF37"/>
+      <path d="M740 290 L740 230 Q740 200 710 195 L530 195 L530 290 Z" fill="#D4AF37"/>
+      <ellipse cx="635" cy="193" rx="50" ry="38" fill="#D4AF37"/>
+      <rect x="722" y="150" width="10" height="82" fill="#D4AF37"/>
+      <polygon points="727,136 721,152 733,152" fill="#D4AF37"/>
+      <rect x="0" y="240" width="165" height="50" fill="#D4AF37"/>
+      <rect x="735" y="240" width="165" height="50" fill="#D4AF37"/>
+      <ellipse cx="450" cy="248" rx="18" ry="26" fill="rgba(6,8,22,.55)"/>
+      <ellipse cx="265" cy="248" rx="14" ry="20" fill="rgba(6,8,22,.55)"/>
+      <ellipse cx="635" cy="248" rx="14" ry="20" fill="rgba(6,8,22,.55)"/>
+    </svg>
+
+    <div class="fog-base"></div>
+    <div class="fog-glow"></div>
+
+    <!-- Goat -->
+    <div class="goat-wrap" id="goatWrap">
+      <div class="goat-bubble">بَع بَع! عيدكم مبارك 🐐</div>
+      <svg width="95" height="85" viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="52" rx="26" ry="18" fill="#e8dcc8"/>
+        <ellipse cx="45" cy="58" rx="20" ry="11" fill="#f5f0e6"/>
+        <rect x="38" y="28" width="14" height="18" rx="6" fill="#e8dcc8"/>
+        <ellipse cx="45" cy="24" rx="14" ry="12" fill="#e8dcc8"/>
+        <ellipse cx="49" cy="29" rx="7" ry="5" fill="#d4c4a8"/>
+        <circle cx="47" cy="30" r="1.2" fill="#a08060"/>
+        <circle cx="51" cy="30" r="1.2" fill="#a08060"/>
+        <ellipse cx="39" cy="21" rx="3" ry="2.5" fill="#fff"/>
+        <circle cx="39.5" cy="21.5" r="1.6" fill="#3d2200"/>
+        <circle cx="40.2" cy="20.8" r=".5" fill="#fff"/>
+        <ellipse cx="31" cy="20" rx="5" ry="3" fill="#d4c4a8" transform="rotate(-20 31 20)"/>
+        <ellipse cx="31" cy="20" rx="3" ry="1.8" fill="#c4a898" transform="rotate(-20 31 20)"/>
+        <ellipse cx="58" cy="18" rx="5" ry="3" fill="#d4c4a8" transform="rotate(15 58 18)"/>
+        <ellipse cx="58" cy="18" rx="3" ry="1.8" fill="#c4a898" transform="rotate(15 58 18)"/>
+        <path d="M36 14 Q31 4 28 8" stroke="#b09070" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M52 12 Q57 2 61 6" stroke="#b09070" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="25" y="65" width="7" height="14" rx="3" fill="#d4c4a8"/>
+        <rect x="34" y="66" width="7" height="14" rx="3" fill="#d4c4a8"/>
+        <rect x="49" y="65" width="7" height="14" rx="3" fill="#d4c4a8"/>
+        <rect x="58" y="66" width="7" height="14" rx="3" fill="#d4c4a8"/>
+        <rect x="25" y="76" width="7" height="4" rx="2" fill="#8a7060"/>
+        <rect x="34" y="77" width="7" height="4" rx="2" fill="#8a7060"/>
+        <rect x="49" y="76" width="7" height="4" rx="2" fill="#8a7060"/>
+        <rect x="58" y="77" width="7" height="4" rx="2" fill="#8a7060"/>
+        <ellipse cx="72" cy="46" rx="5" ry="4" fill="#f0e8d8" transform="rotate(-20 72 46)"/>
+        <ellipse cx="50" cy="35" rx="3" ry="5" fill="#d4c4a8"/>
+        <circle cx="38" cy="16" r="2" fill="#D4AF37" opacity=".8"/>
+        <circle cx="52" cy="14" r="1.5" fill="#D4AF37" opacity=".7"/>
+        <circle cx="45" cy="12" r="1.8" fill="#c8830a" opacity=".75"/>
+        <ellipse cx="45" cy="43" rx="4" ry="4.5" fill="#D4AF37" opacity=".85"/>
+        <rect x="43.5" y="46" width="3" height="2" rx="1" fill="#b08a10"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-text">
+    <div class="hero-arabic">
+      <div class="hero-arabic-wrap">
+        <span class="hero-arabic-star">✦</span>
+        <span>عِيدُكُم مُبَارَكٌ عَلَيْنَا وَعَلَيْكُم</span>
+        <span class="hero-arabic-star">✦</span>
+      </div>
+    </div>
+    <h1 class="hero-title">Eid al-Adha<br><span class="gold">Mubarak</span></h1>
+    <p class="hero-signature">from <strong>Yaseen</strong> — with all my love</p>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">made specially for you</p>
+    <a class="btn-open" href="#message">Open My Message</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ==================== MESSAGE ==================== -->
+<section id="message">
+  <div class="sweep" id="sweepMsg"></div>
+  <canvas id="msgParticles"></canvas>
+  <div class="msg-inner">
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond">✦ ✦ ✦</div>
+      <div class="ornament-line right"></div>
+    </div>
+
+    <p class="msg-line" data-delay="0">On this beautiful Eid day,</p>
+    <p class="msg-line" data-delay="220">may your heart always stay peaceful,</p>
+    <p class="msg-line accent" data-delay="440">your home stay blessed,</p>
+    <p class="msg-line" data-delay="660">and your smile never fade.</p>
+    <div class="msg-spacer"></div>
+    <p class="msg-line muted" data-delay="950">May every prayer bring light into your life</p>
+    <p class="msg-line muted" data-delay="1150">and every sacrifice bring endless happiness.</p>
+    <div class="msg-spacer"></div>
+    <p class="msg-line large" data-delay="1450">Eid Mubarak.</p>
+
+    <p class="msg-from" data-delay="1900">— <em>Yaseen</em></p>
+
+    <div class="ornament" style="margin-top:3rem;margin-bottom:0">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond">✦ ✦ ✦</div>
+      <div class="ornament-line right"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EID CARDS ==================== -->
+<section id="memories">
+  <div class="section-header">
+    <p class="section-eyebrow" data-reveal>روح العيد — the spirit of eid al-adha</p>
+    <h2 class="section-title" data-reveal>This Day is Unlike Any Other</h2>
+  </div>
+
+  <div class="eid-cards-grid">
+
+    <div class="eid-card" style="--cd:0s" data-reveal>
+      <div class="card-shimmer"></div>
+      <div class="eid-card-icon">
+        <svg width="28" height="28" viewBox="0 0 52 52" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 42 C26 42 8 30 8 18 C8 12 13 8 18 8 C21 8 24 10 26 13 C28 10 31 8 34 8 C39 8 44 12 44 18 C44 30 26 42 26 42Z"/>
+          <path d="M26 36 C22 32 18 27 18 22 C18 18 21 15 24 16 C24 13 26 11 26 11 C26 11 28 13 28 16 C31 15 34 18 34 22 C34 27 30 32 26 36Z" fill="rgba(212,175,55,.15)"/>
+        </svg>
+      </div>
+      <div class="eid-card-content">
+        <h3 class="eid-card-title">The Spirit of Qurbani</h3>
+        <p class="eid-card-text">Every sacrifice made in the name of Allah is a declaration — that nothing in this dunya is greater than His pleasure. May your qurbani be accepted with love.</p>
+        <div class="eid-card-arabic">لَن يَنَالَ اللَّهَ لُحُومُهَا وَلَا دِمَاؤُهَا وَلَٰكِن يَنَالُهُ التَّقْوَىٰ مِنكُمْ</div>
+        <div class="eid-card-arabic-trans">It is neither their flesh nor their blood that reaches Allah — but it is your taqwa. &mdash; Al-Hajj 22:37</div>
+      </div>
+    </div>
+
+    <div class="eid-card" style="--cd:.18s" data-reveal>
+      <div class="card-shimmer"></div>
+      <div class="eid-card-icon">
+        <svg width="28" height="28" viewBox="0 0 52 52" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="26" cy="26" r="20"/>
+          <path d="M26 14 L26 26 L34 34"/>
+          <circle cx="26" cy="26" r="3" fill="rgba(212,175,55,.22)"/>
+        </svg>
+      </div>
+      <div class="eid-card-content">
+        <h3 class="eid-card-title">Sunnah of Ibrahim <span style="font-size:.85em;direction:rtl;display:inline-block;letter-spacing:0">عليه السلام</span></h3>
+        <p class="eid-card-text">Hazrat Ibrahim عليه السلام was asked to give up what he loved most. He chose Allah without hesitation — and Allah sent a ram from Jannah in His infinite mercy.</p>
+        <div class="eid-card-arabic">إِنِّي ذَاهِبٌ إِلَىٰ رَبِّي سَيَهْدِينِ</div>
+        <div class="eid-card-arabic-trans">Indeed, I am going to my Lord — He will guide me. &mdash; As-Saffat 37:99</div>
+      </div>
+    </div>
+
+    <div class="eid-card" style="--cd:.36s" data-reveal>
+      <div class="card-shimmer"></div>
+      <div class="eid-card-icon">
+        <svg width="28" height="28" viewBox="0 0 52 52" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="26" cy="12" r="6"/>
+          <path d="M14 40 C14 30 18 25 26 25 C34 25 38 30 38 40"/>
+          <circle cx="12" cy="18" r="4.5" stroke-width="1.2"/>
+          <path d="M4 40 C4 32 7 28 12 28" stroke-width="1.2"/>
+          <circle cx="40" cy="18" r="4.5" stroke-width="1.2"/>
+          <path d="M48 40 C48 32 45 28 40 28" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="eid-card-content">
+        <h3 class="eid-card-title">Family &amp; Togetherness</h3>
+        <p class="eid-card-text">Eid is most beautiful when shared. The laughter at the dastarkhwan, the elders' duas, the children's joy — these are the real blessings of this day.</p>
+        <div class="eid-card-arabic">الرَّحِمُ مُعَلَّقَةٌ بِالْعَرْشِ تَقُولُ مَنْ وَصَلَهَا وَصَلَهُ اللَّهُ وَمَنْ قَطَعَهَا قَطَعَهُ اللَّهُ</div>
+        <div class="eid-card-arabic-trans">The womb is hanging from the Throne: whoever maintains it, Allah maintains him; whoever severs it, Allah severs him. &mdash; Bukhari &amp; Muslim</div>
+      </div>
+    </div>
+
+    <div class="eid-card" style="--cd:.54s" data-reveal>
+      <div class="card-shimmer"></div>
+      <div class="eid-card-icon">
+        <svg width="28" height="28" viewBox="0 0 52 52" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 34 C10 34 14 26 20 24 C22 23 24 24 24 26 L24 32 L28 32 L28 26 C28 24 30 23 32 24 C38 26 42 34 42 34"/>
+          <path d="M6 38 L46 38 Q48 38 48 36 Q48 34 46 34 L6 34 Q4 34 4 36 Q4 38 6 38Z"/>
+          <path d="M26 22 L26 14 M22 18 L30 18" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="eid-card-content">
+        <h3 class="eid-card-title">Share the Barakat</h3>
+        <p class="eid-card-text">The meat of qurbani is divided in three — for yourself, for family, and for those in need. True Eid means no one sleeps hungry tonight.</p>
+        <div class="eid-card-arabic">فَكُلُوا مِنْهَا وَأَطْعِمُوا الْبَائِسَ الْفَقِيرَ</div>
+        <div class="eid-card-arabic-trans">Then eat from it and feed the suffering, the poor. &mdash; Al-Hajj 22:28</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== DUA ==================== -->
+<section id="dua">
+  <div class="sweep" id="sweepDua"></div>
+  <div class="dua-inner">
+    <div class="arabic-display">بِسْمِ اللهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+    <p class="dua-label" data-duadelay="0">دُعَاء — A Prayer for You</p>
+
+    <div class="dua-block" data-duadelay="300">
+      <p class="dua-line">May Allah accept your qurbani and your prayers,</p>
+      <p class="dua-line">fill your home with noor and barakah,</p>
+      <p class="dua-line">and surround your heart with endless peace.</p>
+    </div>
+
+    <div class="dua-ayah-block" data-duadelay="900">
+      <div class="dua-ayah-ref">Al-Baqarah 2:186</div>
+      <div class="dua-ayah-arabic">وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ</div>
+      <div class="dua-ayah-trans">And when My servants ask you about Me — indeed I am near. I respond to the call of the one who calls, when he calls upon Me.</div>
+    </div>
+
+    <div class="dua-block" data-duadelay="1500">
+      <p class="dua-line">May every sacrifice you make in this life</p>
+      <p class="dua-line">be replaced by Allah with something even more beautiful.</p>
+    </div>
+
+    <div class="dua-divider"></div>
+
+    <p class="ameen-text" data-duadelay="2200">آمِينَ يَا رَبَّ الْعَالَمِينَ</p>
+  </div>
+</section>
+
+<!-- ==================== ENDING ==================== -->
+<section id="ending">
+  <div class="dawn-glow" id="dawnGlow"></div>
+  <div class="end-inner">
+    <p class="end-from">with love — Yaseen</p>
+    <h2 class="end-title">
+      Thank you for being<br>part of my life.
+      <em>Eid Mubarak.</em>
+    </h2>
+    <button class="btn-love" id="loveBtn">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Send Love &amp; Blessings
+    </button>
+  </div>
+</section>
+
+<!-- ==================== NASHEED OVERLAY ==================== -->
+<div class="nasheed-overlay" id="nasheedOverlay">
+  <div class="nasheed-card">
+    <button class="nasheed-close" id="nasheedClose" aria-label="Close">✕</button>
+    <p class="nasheed-label">♪ Eid Nasheed</p>
+    <h3 class="nasheed-title">Eid ul Adha Nasheed 2026</h3>
+    <p class="nasheed-artist">Huda Sisters — Qurbani Nasheed</p>
+    <div class="nasheed-frame-wrap">
+      <iframe
+        id="nasheedPlayer"
+        src=""
+        title="Eid ul Adha Nasheed"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="nasheed-note">Click outside or ✕ to close &amp; stop</p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ==================== REALISTIC MOON ==================== */
+(function drawMoon(){
+  const c = document.getElementById('moonCanvas');
+  const ctx = c.getContext('2d');
+  const W = 460, R = 210, cx = 230, cy = 230;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.clip();
+
+  // Base sphere gradient — warm golden-white illuminated side
+  const base = ctx.createRadialGradient(cx - 65, cy - 65, 18, cx, cy, R);
+  base.addColorStop(0,    '#fffce0');
+  base.addColorStop(0.12, '#f8e87a');
+  base.addColorStop(0.28, '#e8c040');
+  base.addColorStop(0.50, '#c88a10');
+  base.addColorStop(0.72, '#9a5f08');
+  base.addColorStop(0.88, '#6a3a04');
+  base.addColorStop(1,    '#3a1e02');
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, W, W);
+
+  // Bright specular hotspot
+  const spec = ctx.createRadialGradient(cx - 80, cy - 80, 0, cx - 55, cy - 55, 120);
+  spec.addColorStop(0,   'rgba(255,255,230,0.62)');
+  spec.addColorStop(0.4, 'rgba(255,248,200,0.22)');
+  spec.addColorStop(1,   'rgba(255,240,160,0)');
+  ctx.fillStyle = spec;
+  ctx.fillRect(0, 0, W, W);
+
+  // Mid-tone surface texture variation
+  const tex = ctx.createRadialGradient(cx + 40, cy + 30, 20, cx + 40, cy + 30, 130);
+  tex.addColorStop(0,   'rgba(100,55,8,0.18)');
+  tex.addColorStop(0.5, 'rgba(80,40,5,0.09)');
+  tex.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = tex;
+  ctx.fillRect(0, 0, W, W);
+
+  // Craters — varied sizes, realistic depth shading
+  const craters = [
+    {x: cx+48,  y: cy-38,  r: 28, d: 0.24},
+    {x: cx-62,  y: cy+16,  r: 19, d: 0.20},
+    {x: cx+10,  y: cy+78,  r: 15, d: 0.18},
+    {x: cx-20,  y: cy-82,  r: 11, d: 0.16},
+    {x: cx+88,  y: cy+62,  r: 23, d: 0.22},
+    {x: cx-90,  y: cy-44,  r: 13, d: 0.17},
+    {x: cx+38,  y: cy+115, r: 10, d: 0.14},
+    {x: cx-105, y: cy+75,  r: 17, d: 0.19},
+    {x: cx+112, y: cy-20,  r: 12, d: 0.15},
+    {x: cx-35,  y: cy+122, r:  8, d: 0.13},
+    {x: cx+78,  y: cy-108, r: 13, d: 0.16},
+    {x: cx-75,  y: cy+100, r:  9, d: 0.13},
+    {x: cx+140, y: cy+40,  r:  7, d: 0.11},
+    {x: cx-140, y: cy-10,  r:  8, d: 0.12},
+    {x: cx+25,  y: cy-145, r:  6, d: 0.11},
+    {x: cx-55,  y: cy-125, r:  5, d: 0.10},
+    {x: cx+160, y: cy-70,  r:  5, d: 0.09},
+  ];
+
+  craters.forEach(({x, y, r, d}) => {
+    // Dark crater bowl
+    const bowl = ctx.createRadialGradient(x - r*0.25, y - r*0.25, r*0.04, x, y, r);
+    bowl.addColorStop(0,    `rgba(50,22,3,${d*0.65})`);
+    bowl.addColorStop(0.45, `rgba(35,14,2,${d})`);
+    bowl.addColorStop(0.78, `rgba(70,38,8,${d*0.38})`);
+    bowl.addColorStop(1,    `rgba(180,130,45,${d*0.12})`);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = bowl;
+    ctx.fill();
+
+    // Bright rim highlight (sun catches the raised edge)
+    ctx.beginPath();
+    ctx.arc(x - r*0.32, y - r*0.32, r * 0.26, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,245,195,${d * 0.32})`;
+    ctx.fill();
+
+    // Outer ejecta ring (slightly brighter halo)
+    const ejecta = ctx.createRadialGradient(x, y, r * 0.9, x, y, r * 1.35);
+    ejecta.addColorStop(0,   `rgba(210,165,60,${d*0.12})`);
+    ejecta.addColorStop(1,   'rgba(0,0,0,0)');
+    ctx.beginPath();
+    ctx.arc(x, y, r * 1.35, 0, Math.PI * 2);
+    ctx.fillStyle = ejecta;
+    ctx.fill();
+  });
+
+  // Terminator edge — darkening toward shadow side
+  const terminator = ctx.createRadialGradient(cx - R*0.15, cy, R*0.45, cx - R*0.15, cy, R*1.1);
+  terminator.addColorStop(0,    'rgba(0,0,0,0)');
+  terminator.addColorStop(0.55, 'rgba(5,2,0,0.08)');
+  terminator.addColorStop(0.82, 'rgba(5,2,0,0.55)');
+  terminator.addColorStop(1,    'rgba(5,2,0,0.78)');
+  ctx.fillStyle = terminator;
+  ctx.fillRect(0, 0, W, W);
+
+  // Shadow crescent — dark side overlay
+  const shadow = ctx.createRadialGradient(cx + R*0.55, cy - R*0.1, R*0.08, cx + R*0.52, cy + R*0.06, R * 1.08);
+  shadow.addColorStop(0,    'rgba(4,6,18,0)');
+  shadow.addColorStop(0.32, 'rgba(4,6,18,0)');
+  shadow.addColorStop(0.52, 'rgba(4,6,18,0.55)');
+  shadow.addColorStop(0.68, 'rgba(4,6,18,0.88)');
+  shadow.addColorStop(0.82, 'rgba(4,6,18,0.97)');
+  shadow.addColorStop(1,    'rgba(4,6,18,1)');
+  ctx.fillStyle = shadow;
+  ctx.fillRect(0, 0, W, W);
+
+  // Earthshine — faint blue-grey glow on dark side
+  const earthshine = ctx.createRadialGradient(cx + R*0.68, cy, 10, cx + R*0.62, cy + R*0.05, R*0.55);
+  earthshine.addColorStop(0,   'rgba(80,100,140,0.07)');
+  earthshine.addColorStop(0.6, 'rgba(50,70,110,0.03)');
+  earthshine.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = earthshine;
+  ctx.fillRect(0, 0, W, W);
+
+  // Limb darkening — edges of sphere are darker
+  const limb = ctx.createRadialGradient(cx, cy, R * 0.68, cx, cy, R);
+  limb.addColorStop(0,   'rgba(0,0,0,0)');
+  limb.addColorStop(0.7, 'rgba(0,0,0,0.08)');
+  limb.addColorStop(1,   'rgba(0,0,0,0.50)');
+  ctx.fillStyle = limb;
+  ctx.fillRect(0, 0, W, W);
+
+  ctx.restore();
+})();
+
+/* ==================== STARS ==================== */
+const canvas = document.getElementById('starCanvas'), ctx = canvas.getContext('2d');
+let W = 0, H = 0, stars = [];
+function initStars(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  stars = [];
+  const count = Math.min(Math.floor(W * H / 4000), 340);
+  for(let i = 0; i < count; i++) stars.push({
+    x: Math.random() * W, y: Math.random() * H * .83,
+    r: Math.random() * 1.5 + .2,
+    baseOpacity: Math.random() * .72 + .15,
+    speed: Math.random() * .012 + .004,
+    phase: Math.random() * Math.PI * 2,
+    dx: (Math.random() - .5) * .07
+  });
+}
+function drawStars(t){
+  ctx.clearRect(0, 0, W, H);
+  for(let i = 0; i < stars.length; i++){
+    const s = stars[i];
+    const tw = s.baseOpacity * (.55 + .45 * Math.sin(t * s.speed * 55 + s.phase));
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(245,241,232,' + tw.toFixed(3) + ')'; ctx.fill();
+    s.x += s.dx;
+    if(s.x < 0) s.x = W; else if(s.x > W) s.x = 0;
+  }
+}
+function animStars(t){ drawStars(t / 1000); requestAnimationFrame(animStars); }
+initStars(); requestAnimationFrame(animStars);
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(initStars, 150); });
+
+/* ==================== MESSAGE PARTICLES ==================== */
+const msgSec = document.getElementById('message');
+const mCvs = document.getElementById('msgParticles'), mctx = mCvs.getContext('2d');
+let mP = [], mRun = false;
+function initMP(){
+  mCvs.width = msgSec.offsetWidth; mCvs.height = msgSec.offsetHeight;
+  mP = [];
+  for(let i = 0; i < 55; i++) mP.push({
+    x: Math.random() * mCvs.width, y: Math.random() * mCvs.height,
+    r: Math.random() * 1.2 + .2, o: Math.random() * .16 + .03,
+    speed: Math.random() * .22 + .08, dx: (Math.random() - .5) * .28
+  });
+}
+function drawMP(){
+  mctx.clearRect(0, 0, mCvs.width, mCvs.height);
+  for(let i = 0; i < mP.length; i++){
+    const p = mP[i];
+    mctx.beginPath(); mctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    mctx.fillStyle = 'rgba(212,175,55,' + p.o + ')'; mctx.fill();
+    p.y -= p.speed; p.x += p.dx;
+    if(p.y < 0){ p.y = mCvs.height; p.x = Math.random() * mCvs.width; }
+    if(p.x < 0) p.x = mCvs.width; else if(p.x > mCvs.width) p.x = 0;
+  }
+  if(mRun) requestAnimationFrame(drawMP);
+}
+new IntersectionObserver(e => {
+  if(e[0].isIntersecting && !mRun){ mRun = true; initMP(); drawMP(); }
+}, {threshold: .1}).observe(msgSec);
+
+/* ==================== REVEAL ==================== */
+document.querySelectorAll('[data-reveal]').forEach(el => {
+  new IntersectionObserver(e => {
+    if(e[0].isIntersecting) el.classList.add('visible');
+  }, {threshold: .14, rootMargin: '0px 0px -30px 0px'}).observe(el);
+});
+
+/* ==================== MESSAGE STAGGER ==================== */
+const msgLines = document.querySelectorAll('#message [data-delay]');
+let msgDone = false;
+new IntersectionObserver(e => {
+  if(e[0].isIntersecting && !msgDone){
+    msgDone = true;
+    msgLines.forEach(l => setTimeout(() => l.classList.add('visible'), parseInt(l.dataset.delay || 0, 10)));
+  }
+}, {threshold: .12}).observe(msgSec);
+
+/* ==================== DUA STAGGER ==================== */
+const duaSec = document.getElementById('dua');
+const duaEls = duaSec.querySelectorAll('[data-duadelay]');
+let duaDone = false;
+new IntersectionObserver(e => {
+  if(e[0].isIntersecting && !duaDone){
+    duaDone = true;
+    duaEls.forEach(el => setTimeout(() => el.classList.add('visible'), parseInt(el.dataset.duadelay || 0, 10)));
+  }
+}, {threshold: .1}).observe(duaSec);
+
+/* ==================== DAWN ==================== */
+const endSec = document.getElementById('ending');
+new IntersectionObserver(e => {
+  if(e[0].isIntersecting) document.getElementById('dawnGlow').classList.add('active');
+}, {threshold: .18}).observe(endSec);
+
+/* ==================== MOON PARALLAX ==================== */
+const heroSec = document.getElementById('hero');
+const moonWrap = document.getElementById('moonWrap');
+heroSec.addEventListener('mousemove', e => {
+  const r = heroSec.getBoundingClientRect();
+  const xr = (e.clientX - r.left) / r.width - .5;
+  const yr = (e.clientY - r.top) / r.height - .5;
+  moonWrap.style.transform = `translateX(calc(-50% + ${(xr*9).toFixed(1)}px)) translateY(${(yr*7).toFixed(1)}px)`;
+});
+heroSec.addEventListener('mouseleave', () => { moonWrap.style.transform = 'translateX(-50%)'; });
+heroSec.addEventListener('touchmove', e => {
+  const touch = e.touches[0];
+  const r = heroSec.getBoundingClientRect();
+  moonWrap.style.transform = `translateX(calc(-50% + ${((touch.clientX - r.left) / r.width - .5) * 6}px)) translateY(${((touch.clientY - r.top) / r.height - .5) * 5}px)`;
+}, {passive: true});
+
+/* ==================== GOAT ==================== */
+const goatWrap = document.getElementById('goatWrap');
+const goatBubble = goatWrap?.querySelector('.goat-bubble');
+const bleats = ['بَع بَع! عيدكم مبارك 🐐','Meeeh~ Eid ho mubarak!','اللهم تقبل منا 🤲','Baa Baa! Yaseen ne bheja 💛','عيد سعيد يا صديقي ✨'];
+let bi = 0;
+goatWrap?.addEventListener('click', () => {
+  if(goatBubble) goatBubble.textContent = bleats[bi++ % bleats.length];
+  goatWrap.style.animation = 'none'; goatWrap.offsetHeight; goatWrap.style.animation = '';
+});
+
+/* ==================== LOVE BUTTON ==================== */
+const loveBtn = document.getElementById('loveBtn');
+const symbols = ['✦','❋','✿','❀','✾','◆','✸'];
+let loveSent = false;
+loveBtn.addEventListener('click', e => {
+  if(loveSent) return; loveSent = true;
+  const rect = loveBtn.getBoundingClientRect();
+  const bcx = rect.left + rect.width / 2, bcy = rect.top + rect.height / 2;
+  for(let i = 0; i < 14; i++){
+    const el = document.createElement('div');
+    el.className = 'burst-symbol';
+    const angle = (Math.PI * 2 / 14) * i;
+    const dist = 55 + Math.random() * 85;
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.cssText = `left:${bcx + (Math.random()-.5)*20}px;top:${bcy}px;color:${Math.random()>.4?'#D4AF37':'#F5F1E8'};font-size:${.9+Math.random()*.8}rem;position:fixed;pointer-events:none;z-index:9500;animation:burstFly ${1.3+Math.random()*.5}s ease forwards ${Math.random()*.25}s;--bx:${Math.cos(angle)*dist}px;--by:${Math.sin(angle)*dist-30}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+  loveBtn.style.pointerEvents = 'none';
+  loveBtn.style.borderColor = 'rgba(212,175,55,.5)';
+  loveBtn.style.background = 'rgba(212,175,55,.1)';
+  loveBtn.querySelector('svg').style.fill = 'var(--gold)';
+  loveBtn.childNodes[loveBtn.childNodes.length-1].textContent = ' Blessings Sent — Yaseen ';
+});
+
+/* ==================== NASHEED PLAYER (FIXED) ==================== */
+const NASHEED_SRC = 'https://www.youtube.com/embed/MZ5RpHolN8o?autoplay=1&rel=0&modestbranding=1&color=white';
+const NASHEED_FALLBACK = 'https://www.youtube.com/embed/yZ0hHYsnqbo?autoplay=1&rel=0&modestbranding=1&color=white';
+
+const musicBtn = document.getElementById('musicBtn');
+const nasheedPlayer = document.getElementById('nasheedPlayer');
+const nasheedOverlay = document.getElementById('nasheedOverlay');
+const nasheedClose = document.getElementById('nasheedClose');
+let playerOpen = false;
+let noteSpawnInt = null;
+let useFallback = false;
+
+function openNasheed(){
+  // Always set src fresh so autoplay fires
+  nasheedPlayer.src = useFallback ? NASHEED_FALLBACK : NASHEED_SRC;
+  nasheedOverlay.classList.add('active');
+  playerOpen = true;
+  musicBtn.classList.add('playing');
+  spawnNotes();
+}
+
+function closeNasheed(){
+  nasheedPlayer.src = ''; // fully kills audio
+  nasheedOverlay.classList.remove('active');
+  playerOpen = false;
+  musicBtn.classList.remove('playing');
+  clearInterval(noteSpawnInt);
+}
+
+musicBtn?.addEventListener('click', () => { if(playerOpen) closeNasheed(); else openNasheed(); });
+nasheedClose?.addEventListener('click', closeNasheed);
+nasheedOverlay?.addEventListener('click', e => { if(e.target === nasheedOverlay) closeNasheed(); });
+
+// If video fails to load, silently switch to fallback
+nasheedPlayer.addEventListener('error', () => {
+  if(!useFallback){ useFallback = true; nasheedPlayer.src = NASHEED_FALLBACK; }
+});
+
+function spawnNotes(){
+  clearInterval(noteSpawnInt);
+  noteSpawnInt = setInterval(() => {
+    if(!playerOpen){ clearInterval(noteSpawnInt); return; }
+    const el = document.createElement('div');
+    el.className = 'music-note';
+    el.textContent = ['♪','♫','♬','♩'][Math.floor(Math.random() * 4)];
+    const r = musicBtn.getBoundingClientRect();
+    el.style.cssText = `left:${r.left+(Math.random()-.5)*30}px;top:${r.top-5}px;animation-delay:${Math.random()*.3}s;font-size:${.8+Math.random()*.5}rem;position:fixed;pointer-events:none;z-index:7999;color:var(--gold);opacity:0;animation:noteFloat 3s ease forwards`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }, 900);
+}
+
+/* ==================== SCROLL PROGRESS ==================== */
+const scrollBar = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  scrollBar.style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
+}, {passive: true});
+
+/* ==================== CURSOR GLOW ==================== */
+const cursorGlow = document.getElementById('cursorGlow');
+let cgx = -100, cgy = -100, tcx = -100, tcy = -100;
+document.addEventListener('mousemove', e => { tcx = e.clientX; tcy = e.clientY; });
+(function animCursor(){
+  cgx += (tcx - cgx) * 0.12;
+  cgy += (tcy - cgy) * 0.12;
+  if(cursorGlow) cursorGlow.style.transform = `translate(${cgx}px,${cgy}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animCursor);
+})();
+
+/* ==================== SHOOTING STARS ==================== */
+function spawnShootingStar(){
+  const el = document.createElement('div');
+  el.className = 'shooting-star';
+  const startX = Math.random() * window.innerWidth * 0.7;
+  const startY = Math.random() * window.innerHeight * 0.4;
+  const angle = 25 + Math.random() * 20;
+  const dist = 180 + Math.random() * 220;
+  const rad = (angle * Math.PI) / 180;
+  el.style.cssText = `left:${startX}px;top:${startY}px;rotate:${angle}deg`;
+  document.body.appendChild(el);
+  el.animate([
+    {opacity: 0, transform: 'translate(0,0)'},
+    {opacity: 1, transform: `translate(${dist*.15}px,${dist*.05}px)`, offset: 0.1},
+    {opacity: .9, transform: `translate(${dist*.85}px,${dist*.3}px)`, offset: 0.85},
+    {opacity: 0, transform: `translate(${Math.cos(rad)*dist}px,${Math.sin(rad)*dist}px)`}
+  ], {duration: 700 + Math.random() * 500, easing: 'ease-out', fill: 'forwards'}).onfinish = () => el.remove();
+}
+function scheduleShootingStar(){ spawnShootingStar(); setTimeout(scheduleShootingStar, 4000 + Math.random() * 8000); }
+setTimeout(scheduleShootingStar, 2500);
+
+/* ==================== RIPPLE ==================== */
+function addRipple(btn){
+  btn.style.position = 'relative';
+  btn.style.overflow = 'hidden';
+  btn.addEventListener('click', e => {
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const el = document.createElement('span');
+    el.className = 'ripple';
+    el.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    btn.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  });
+}
+document.querySelectorAll('.btn-open, .btn-love').forEach(addRipple);
+
+/* ==================== SECTION SWEEP ==================== */
+['sweepMsg','sweepDua'].forEach(id => {
+  const el = document.getElementById(id);
+  if(!el) return;
+  new IntersectionObserver(e => { if(e[0].isIntersecting) el.classList.add('run'); }, {threshold: .2}).observe(el);
+});
+
+})();
+</script>
+</body>
+</html>
